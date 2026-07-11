@@ -1,0 +1,333 @@
+/*==================================================
+  QUICK VIEW OVERLAY
+==================================================*/
+
+.quick-view-overlay {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+
+  z-index: 9999;
+
+  animation: fadeIn .3s ease;
+}
+
+/*==================================================
+  MODAL
+==================================================*/
+
+.quick-view-modal {
+  position: relative;
+
+  width: min(900px, 100%);
+  background: #ffffff;
+
+  border-radius: 28px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 30px 80px rgba(15,23,42,.25);
+
+  animation: popup .35s ease;
+}
+
+/*==================================================
+  CLOSE BUTTON
+==================================================*/
+
+.quick-close {
+  position: absolute;
+
+  top: 18px;
+  right: 18px;
+
+  width: 42px;
+  height: 42px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #f8fafc;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  transition: .3s;
+}
+
+.quick-close:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/*==================================================
+  IMAGE
+==================================================*/
+
+.quick-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 50px;
+
+  background: linear-gradient(
+    135deg,
+    #eff6ff,
+    #dbeafe
+  );
+}
+
+.quick-image img {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+
+  object-fit: contain;
+
+  transition: .35s;
+}
+
+.quick-image img:hover {
+  transform: scale(1.05);
+}
+
+/*==================================================
+  CONTENT
+==================================================*/
+
+.quick-content {
+  padding: 45px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.quick-category {
+  display: inline-block;
+
+  width: fit-content;
+
+  padding: 6px 14px;
+
+  border-radius: 30px;
+
+  background: #eff6ff;
+
+  color: #2563eb;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  margin-bottom: 18px;
+}
+
+.quick-content h2 {
+  font-size: 2rem;
+  color: #0f172a;
+
+  margin-bottom: 18px;
+}
+
+/*==================================================
+  RATING
+==================================================*/
+
+.quick-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #f59e0b;
+
+  margin-bottom: 20px;
+}
+
+.quick-rating small {
+  color: #64748b;
+}
+
+/*==================================================
+  PRICE
+==================================================*/
+
+.quick-price {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  margin-bottom: 25px;
+}
+
+.quick-current {
+  font-size: 2rem;
+  font-weight: 700;
+
+  color: #2563eb;
+}
+
+.quick-old {
+  color: #94a3b8;
+
+  text-decoration: line-through;
+}
+
+/*==================================================
+  DESCRIPTION
+==================================================*/
+
+.quick-description {
+  color: #64748b;
+
+  line-height: 1.8;
+
+  margin-bottom: 35px;
+}
+
+/*==================================================
+  BUTTONS
+==================================================*/
+
+.quick-actions {
+  display: flex;
+  gap: 15px;
+
+  margin-top: auto;
+}
+
+.quick-actions button {
+  flex: 1;
+
+  padding: 15px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  cursor: pointer;
+
+  font-weight: 600;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  transition: .3s;
+}
+
+.wishlist-btn {
+  background: #f8fafc;
+  color: #2563eb;
+}
+
+.wishlist-btn:hover {
+  background: #2563eb;
+  color: white;
+}
+
+.cart-btn {
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #3b82f6
+  );
+
+  color: white;
+}
+
+.cart-btn:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 15px 30px rgba(37,99,235,.25);
+}
+
+/*==================================================
+  ANIMATIONS
+==================================================*/
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popup {
+  from {
+    opacity: 0;
+    transform: scale(.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/*==================================================
+  RESPONSIVE
+==================================================*/
+
+@media (max-width:768px){
+
+.quick-view-modal{
+
+grid-template-columns:1fr;
+
+max-width:450px;
+
+}
+
+.quick-image{
+
+padding:30px;
+
+}
+
+.quick-content{
+
+padding:30px;
+
+}
+
+.quick-content h2{
+
+font-size:1.6rem;
+
+}
+
+.quick-actions{
+
+flex-direction:column;
+
+}
+
+}
+
+.wishlist-btn svg {
+  transition: 0.3s;
+}
+
+.wishlist-btn:hover svg {
+  transform: scale(1.15);
+}
